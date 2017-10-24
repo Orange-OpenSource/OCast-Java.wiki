@@ -44,3 +44,33 @@ DeviceManager.registerDriver("Manufacturer name", new ReferenceDriver.ReferenceF
 ```
 
 Refer to [Android integration guide](https://github.com/Orange-OpenSource/OCast-Java/wiki/Integration-Guide-for-Android) to see how to setup device discovery on Android.
+
+Start by creating a device manager and give it the selected device. This device manager will be used to get an application controller which provides means to control the web application available on the device. A web application is referenced by a string based name. For instance, the web application available on the simulator is set to **"Orange-DefaultReceiver-DEV"**.
+
+```    
+
+mDeviceManager.getApplicationController("Orange-DefaultReceiver-DEV",
+    app -> { 
+        mApplicationController = app;
+        ...;
+    },
+    t -> Log.d(TAG, "failure: " + t));
+```    
+
+## Launch application
+
+We now have an **applicationController** for the web application available on the device. The next step is to start this application. Note that there are cases where this web application is already running on the stick. Depending on the current application use case, you may want to simply join this application or to restart it from scratch.
+
+For the first case, use the `join()` method. For the second case, use the `start()` method. 
+
+Note:  If you decide to join a web application which is not already running on the device, the `join()` method will fail.
+
+Here is how to start a web application:
+
+```
+private void startWebApp() {
+    ...;
+    mApplicationController.start(
+          () -> Log.d(TAG, "success"),
+          t  -> Log.d(TAG, "failure: " + t));
+}
