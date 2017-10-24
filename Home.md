@@ -16,7 +16,7 @@ The OCast Java SDK provides all API methods to implement cast applications. A fu
 The SDK also comes with two sample applications.
 - desktop: a minimal plain Java application that runs on a computer.
 - mobile: an Android application which highlights MediaRouter integration and media playback capabilities of the SDK. 
-They are helpers that demonstrates the main steps to build your own cast application. In order to have the sample application running, you'll either need a stick or our simulator [(see OCast-DongleTV-JS for more details)] (https://github.com/Orange-OpenSource/OCast-DongleTV-JS).
+They are helpers that demonstrates the main steps to build your own cast application. In order to have the sample application running, you'll either need a stick or our simulator [see OCast-DongleTV-JS for more details] (https://github.com/Orange-OpenSource/OCast-DongleTV-JS).
 
 ## Contents
 This manual covers the details of the typical execution flow for a cast application:
